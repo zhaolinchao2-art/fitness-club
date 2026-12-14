@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Список абонементов{% endblock %}
+{% block content %}
+<h1>Список абонементов фитнес-клуба</h1>
+
+{% if can_search %}
+<form method="get">
+    {{ search_form.as_p }}
+    <button type="submit">Найти</button>
+</form>
+{% endif %}
+
+<ul>
+{% for m in memberships %}
+    <li>
+        <a href="{% url 'membership_detail' m.pk %}">{{ m.client_name }}</a>
+        — {{ m.membership_type }} — до {{ m.valid_until }}
+        {% if perms.memberships.change_membership %}| <a href="{% url 'membership_edit' m.pk %}">Изменить</a>{% endif %}
+        {% if perms.memberships.delete_membership %}| <a href="{% url 'membership_delete' m.pk %}">Удалить</a>{% endif %}
+    </li>
+{% empty %}
+    <li>Абонементы не найдены.</li>
+{% endfor %}
+</ul>
+{% endblock %}

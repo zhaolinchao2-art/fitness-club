@@ -1,0 +1,13 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Фитнес-клуб{% endblock %}</title>
+</head>
+<body>
+    {% include 'menu.html' %}
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Детали абонемента{% endblock %}
+{% block content %}
+<h1>{{ membership.client_name }}</h1>
+<p>Тип абонемента: {{ membership.membership_type }}</p>
+<p>Дата окончания: {{ membership.valid_until }}</p>
+{% if perms.memberships.change_membership %}<a href="{% url 'membership_edit' membership.pk %}">Изменить</a>{% endif %}
+{% if perms.memberships.delete_membership %}<a href="{% url 'membership_delete' membership.pk %}">Удалить</a>{% endif %}
+<a href="{% url 'membership_list' %}">← Назад к списку</a>
+{% endblock %}

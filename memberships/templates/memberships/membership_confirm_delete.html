@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Удаление{% endblock %}
+{% block content %}
+<h1>Удалить абонемент?</h1>
+<p>{{ membership.client_name }} ({{ membership.membership_type }})</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Да, удалить</button>
+</form>
+<a href="{% url 'membership_list' %}">Отмена</a>
+{% endblock %}

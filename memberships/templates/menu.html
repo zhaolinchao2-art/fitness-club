@@ -1,0 +1,10 @@
+<nav>
+    <a href="{% url 'membership_list' %}">Список абонементов</a>
+    {% if perms.memberships.add_membership %} | <a href="{% url 'membership_create' %}">Добавить абонемент</a>{% endif %}
+    |
+    {% if user.is_authenticated %}
+        {{ user.username }} | <a href="{% url 'logout' %}">Выйти</a>
+    {% else %}
+        <a href="{% url 'login' %}">Войти</a>
+    {% endif %}
+</nav>
